@@ -20,7 +20,7 @@ const LOCATION_MAP_DATA = {
   }
 };
 
-// 시화MTV 푸르지오 디오션 오피스텔 16개 타입(584실) 제원 데이터 (원본 평면도 파일명 일치)
+// 시화MTV 푸르지오 디오션 오피스텔 15개 타입(576실) 제원 데이터 (119P 제외, 원본 평면도 파일명 일치)
 const UNIT_TYPE_DATA = {
   "53": [
     {
@@ -208,18 +208,6 @@ const UNIT_TYPE_DATA = {
       realArea: "약 32.23평",
       locationLine: "101·104동 2·5호 3실 한정",
       mdItems: "전용 67.62㎡의 여유로운 실내 면적과 침실2 측면 테라스, 상층부 분리형 다락 2개소를 갖춘 단 3실 한정 프리미엄 상품입니다."
-    },
-    {
-      floor: "119P",
-      title: "119P 펜트하우스 (8실 한정)",
-      zones: ["최상층 하이엔드 펜트", "파노라마 오션뷰", "실사용 약 53.80평"],
-      img: "images/광고.jpg",
-      exclusiveArea: "119.56㎡ (약 36.16평)",
-      supplyArea: "184.50㎡(추정)",
-      contractArea: "286.98㎡",
-      realArea: "약 53.80평",
-      locationLine: "101~104동 1·2호 최상층(8실)",
-      mdItems: "시화MTV 푸르지오 디오션의 정점을 상징하는 최상층 펜트하우스(단 8실)로, 계약면적 286.98㎡·실사용 약 53.80평의 압도적 스케일과 영구 오션뷰를 선사합니다."
     }
   ]
 };
@@ -254,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. 16개 타입 평면 스위처
+  // 3. 15개 타입 평면 스위처
   let currentBlock = "53";
   let currentFloorIdx = 0;
 
@@ -402,15 +390,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const name = document.getElementById("guestName").value.trim();
     const phone = guestPhoneInput.value.trim();
-    const purpose = document.getElementById("consultPurpose").value;
-    const interestType = document.getElementById("interestBlock").value;
     const date = visitDateInput.value;
     const time = document.getElementById("visitTime").value;
     const memo = document.getElementById("guestMemo").value.trim();
     const agree = document.getElementById("privacyAgree").checked;
 
-    if (!name || phone.length < 12 || !date || !time) {
-      alert("성함, 연락처, 방문 희망 날짜 및 시간대를 모두 입력해 주세요.");
+    if (!name || phone.length < 12 || !date) {
+      alert("성함, 연락처, 방문 희망 날짜를 모두 입력해 주세요.");
       return;
     }
     if (!agree) {
@@ -419,6 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const nowIso = new Date().toISOString();
+    const visitScheduleText = time ? `${date} (${time})` : `${date} (시간 미지정)`;
 
     // 1) 디스코드 웹훅용 페이로드 (푸르지오 딥그린 컬러 임베드)
     const discordPayload = {
@@ -431,9 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "담당자", value: "이소윤 팀장", inline: true },
             { name: "고객 성함", value: name, inline: true },
             { name: "연락처", value: phone, inline: true },
-            { name: "상담 구분", value: purpose, inline: true },
-            { name: "관심 평형·타입", value: interestType, inline: true },
-            { name: "방문 희망일시", value: `${date} (${time})`, inline: true },
+            { name: "방문 희망일시", value: visitScheduleText, inline: true },
             { name: "문의사항", value: memo || "없음", inline: false }
           ],
           footer: { text: "시화MTV 푸르지오 디오션 · 이소윤 팀장 전용 랜딩페이지" },
@@ -443,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // 2) 문자(SMS) 웹훅용 페이로드 (이소윤 팀장 010-2010-8563 수신)
-    const smsText = `[시화MTV 푸르지오 디오션]\n신규 상담접수(이소윤 팀장)\n성함: ${name}\n연락처: ${phone}\n구분: ${purpose}\n평형: ${interestType}\n방문: ${date} ${time}${memo ? `\n메모: ${memo}` : ""}`;
+    const smsText = `[시화MTV 푸르지오 디오션]\n신규 상담접수(이소윤 팀장)\n성함: ${name}\n연락처: ${phone}\n방문: ${date}${time ? ` ${time}` : ""}${memo ? `\n문의: ${memo}` : ""}`;
 
     const smsPayload = {
       to: "010-2010-8563",
@@ -455,10 +440,8 @@ document.addEventListener("DOMContentLoaded", () => {
       manager: "이소윤 팀장",
       name,
       phone,
-      purpose,
-      interestType,
       visitDate: date,
-      visitTime: time,
+      visitTime: time || "",
       memo: memo || "",
       submittedAt: nowIso
     };
@@ -484,9 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       confirmSummary.innerHTML = `
         <strong>${name}</strong>님, 시화MTV 푸르지오 디오션 VIP 상담예약이 정상 접수되었습니다.<br /><br />
-        · 상담구분: ${purpose}<br />
-        · 관심평형: ${interestType}<br />
-        · 방문일시: ${date} (${time})<br /><br />
+        · 방문일시: ${visitScheduleText}${memo ? `<br />· 문의사항: ${memo}` : ""}<br /><br />
         전담 <strong>이소윤 팀장(1800-2602)</strong>이 입력하신 연락처(<strong>${phone}</strong>)로 신속히 안내드리겠습니다.
       `;
       confirmModal.classList.add("open");
