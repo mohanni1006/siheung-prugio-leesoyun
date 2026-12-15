@@ -1,33 +1,33 @@
 // Cloudflare Worker 엔드포인트 (이소윤 팀장 전담 접수 서버)
 const WORKER_ENDPOINT = "https://siheung-prugio-leesoyun.mohanni1006.workers.dev/";
 
-// 입지 · 교통망 · 배후수요 지도 데이터
+// 입지 · 교통망 · 배후수요 지도 데이터 (원본 파일명 일치)
 const LOCATION_MAP_DATA = {
   location: {
-    img: "images/location_map.jpg",
+    img: "images/입지도.jpg",
     alt: "시화MTV 푸르지오 디오션 거북섬 핵심 입지환경도",
     caption: "세계 최대 인공서핑장 웨이브파크 맨 앞자리 · 아쿠아펫랜드 · 해양생태과학관 · 보니타가 스트리트몰 인접"
   },
   traffic: {
-    img: "images/traffic_map.jpg",
+    img: "images/교통망.jpg",
     alt: "시화MTV 푸르지오 디오션 광역 교통망",
     caption: "수도권제2순환고속도로(인천~안산 구간 추진) 송도 직결 · 평택시흥·영동고속도로 · 오이도역(4호선·수인선) 연계"
   },
   demand: {
-    img: "images/demand_map.jpg",
+    img: "images/배후 수요.jpg",
     alt: "시화MTV 푸르지오 디오션 배후수요 분석도",
     caption: "산단 종사자 약 40만 명 · 인근 주거 배후수요 약 56만 세대(156만 명) · 대부도·오이도·거북섬 연 1,000만 관광객"
   }
 };
 
-// 시화MTV 푸르지오 디오션 오피스텔 16개 타입(584실) 제원 데이터 (교육자료 및 평면도 기준)
+// 시화MTV 푸르지오 디오션 오피스텔 16개 타입(584실) 제원 데이터 (원본 평면도 파일명 일치)
 const UNIT_TYPE_DATA = {
   "53": [
     {
       floor: "53TA",
       title: "53TA 타입 (60실)",
       zones: ["1룸+거실+주방", "좌측 프라이빗 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_53ta.jpg",
+      img: "images/53 TA.jpg",
       exclusiveArea: "53.8765㎡ (약 16.29평)",
       supplyArea: "85.2729㎡",
       contractArea: "130.8119㎡",
@@ -39,7 +39,7 @@ const UNIT_TYPE_DATA = {
       floor: "53TB",
       title: "53TB 타입 (60실)",
       zones: ["1룸+거실+주방", "우측 프라이빗 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_53tb.jpg",
+      img: "images/53 TB.jpg",
       exclusiveArea: "53.8765㎡ (약 16.29평)",
       supplyArea: "85.7269㎡",
       contractArea: "131.2659㎡",
@@ -51,7 +51,7 @@ const UNIT_TYPE_DATA = {
       floor: "53TC",
       title: "53TC 타입 (64실)",
       zones: ["1룸+거실+주방", "전면 파노라마 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_53tc.jpg",
+      img: "images/53 TC.jpg",
       exclusiveArea: "53.4655㎡ (약 16.17평)",
       supplyArea: "85.3719㎡",
       contractArea: "130.5635㎡",
@@ -65,7 +65,7 @@ const UNIT_TYPE_DATA = {
       floor: "64TA1",
       title: "64TA1 타입 (59실)",
       zones: ["2룸(침실2)+거실", "전면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_64ta1.jpg",
+      img: "images/64 TA1.jpg",
       exclusiveArea: "64.0164㎡ (약 19.36평)",
       supplyArea: "100.7088㎡",
       contractArea: "154.8186㎡",
@@ -77,7 +77,7 @@ const UNIT_TYPE_DATA = {
       floor: "64TA2",
       title: "64TA2 타입 (59실)",
       zones: ["2룸(침실2)+거실", "전면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_64ta2.jpg",
+      img: "images/64 TA2.jpg",
       exclusiveArea: "64.0888㎡ (약 19.39평)",
       supplyArea: "100.6184㎡",
       contractArea: "154.7894㎡",
@@ -91,7 +91,7 @@ const UNIT_TYPE_DATA = {
       floor: "65TB1",
       title: "65TB1 타입 (60실)",
       zones: ["2룸(침실2)+거실", "침실2 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65tb1.jpg",
+      img: "images/65 TB1.jpg",
       exclusiveArea: "65.6050㎡ (약 19.84평)",
       supplyArea: "102.2529㎡",
       contractArea: "157.7054㎡",
@@ -103,7 +103,7 @@ const UNIT_TYPE_DATA = {
       floor: "65TB2",
       title: "65TB2 타입 (60실)",
       zones: ["2룸(침실2)+거실", "침실2 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65tb2.jpg",
+      img: "images/65 TB2.jpg",
       exclusiveArea: "65.5531㎡ (약 19.83평)",
       supplyArea: "102.1092㎡",
       contractArea: "157.5178㎡",
@@ -115,7 +115,7 @@ const UNIT_TYPE_DATA = {
       floor: "65TC1",
       title: "65TC1 타입 (59실)",
       zones: ["2룸(침실2)+거실", "침실1 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65tc1.jpg",
+      img: "images/65 TC1.jpg",
       exclusiveArea: "65.0979㎡ (약 19.69평)",
       supplyArea: "102.2350㎡",
       contractArea: "157.2589㎡",
@@ -127,7 +127,7 @@ const UNIT_TYPE_DATA = {
       floor: "65TC2",
       title: "65TC2 타입 (59실)",
       zones: ["2룸(침실2)+거실", "침실1 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65tc2.jpg",
+      img: "images/65 TC2.jpg",
       exclusiveArea: "65.1703㎡ (약 19.72평)",
       supplyArea: "102.1415㎡",
       contractArea: "157.2266㎡",
@@ -141,7 +141,7 @@ const UNIT_TYPE_DATA = {
       floor: "65GTB",
       title: "65GTB 타입 (5실 한정)",
       zones: ["2룸+거실+주방", "좌측 대형 광폭 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65gtb.jpg",
+      img: "images/65 GTB.jpg",
       exclusiveArea: "65.1703㎡ (약 19.72평)",
       supplyArea: "102.1415㎡",
       contractArea: "157.2266㎡",
@@ -153,7 +153,7 @@ const UNIT_TYPE_DATA = {
       floor: "65GTC",
       title: "65GTC 타입 (5실 한정)",
       zones: ["2룸+거실+주방", "좌측 대형 광폭 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65gtc.jpg",
+      img: "images/65 GTC.jpg",
       exclusiveArea: "65.0979㎡ (약 19.69평)",
       supplyArea: "102.2350㎡",
       contractArea: "157.2588㎡",
@@ -165,7 +165,7 @@ const UNIT_TYPE_DATA = {
       floor: "65RG",
       title: "65RG 타입 (10실 한정)",
       zones: ["2룸+거실+주방", "좌측 외부계단형 발코니", "듀플렉스 다락(2개소)"],
-      img: "images/plan_65rg.jpg",
+      img: "images/65 RG.jpg",
       exclusiveArea: "65.5244㎡ (약 19.82평)",
       supplyArea: "102.8261㎡",
       contractArea: "158.2104㎡",
@@ -177,7 +177,7 @@ const UNIT_TYPE_DATA = {
       floor: "66GTA",
       title: "66GTA 타입 (10실 한정)",
       zones: ["2룸+거실+주방", "최대 규모 광폭 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_66gta.jpg",
+      img: "images/66 GTA.jpg",
       exclusiveArea: "66.5068㎡ (약 20.11평)",
       supplyArea: "103.4819㎡",
       contractArea: "159.6966㎡",
@@ -189,7 +189,7 @@ const UNIT_TYPE_DATA = {
       floor: "67TB1",
       title: "67TB1 타입 (3실 한정)",
       zones: ["2룸+거실+주방", "침실2 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_67tb1.jpg",
+      img: "images/67 TB1.jpg",
       exclusiveArea: "67.6735㎡ (약 20.47평)",
       supplyArea: "105.8319㎡",
       contractArea: "163.0327㎡",
@@ -201,7 +201,7 @@ const UNIT_TYPE_DATA = {
       floor: "67TB2",
       title: "67TB2 타입 (3실 한정)",
       zones: ["2룸+거실+주방", "침실2 측면 테라스", "듀플렉스 다락(2개소)"],
-      img: "images/plan_67tb2.jpg",
+      img: "images/67 TB2.jpg",
       exclusiveArea: "67.6213㎡ (약 20.46평)",
       supplyArea: "105.5618㎡",
       contractArea: "162.7186㎡",
@@ -213,7 +213,7 @@ const UNIT_TYPE_DATA = {
       floor: "119P",
       title: "119P 펜트하우스 (8실 한정)",
       zones: ["최상층 하이엔드 펜트", "파노라마 오션뷰", "실사용 약 53.80평"],
-      img: "images/birdseye_night.jpg",
+      img: "images/광고.jpg",
       exclusiveArea: "119.56㎡ (약 36.16평)",
       supplyArea: "184.50㎡(추정)",
       contractArea: "286.98㎡",
@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     floorDetailCardEl.innerHTML = `
       <div class="floor-plan-box" id="openPlanLightbox">
         <span class="zoom-badge">클릭하여 평면도 확대</span>
-        <img src="${activeUnit.img}" alt="${activeUnit.title} 평면도" onerror="this.src='images/hero_birdseye.jpg'" />
+        <img src="${activeUnit.img}" alt="${activeUnit.title} 평면도" onerror="this.src='images/항공조감도.jpg'" />
       </div>
       <div class="floor-info-box">
         <h3>${activeUnit.title}</h3>
