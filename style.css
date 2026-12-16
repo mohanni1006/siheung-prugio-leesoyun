@@ -804,6 +804,28 @@ a {
   background: linear-gradient(90deg, var(--prugio-teal), var(--gold-primary), var(--gold-light));
 }
 
+/* ================= PREMIUM IMAGE STACK (1.jpg ~ 8.jpg) ================= */
+.premium-image-stack-section {
+  background: var(--bg-obsidian);
+  padding: 20px 0 96px;
+}
+
+.premium-image-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.premium-image-stack img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--prugio-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
 /* ================= RESERVATION ================= */
 .reservation-section {
   background: linear-gradient(180deg, var(--bg-charcoal) 0%, #030e0f 100%);
@@ -1322,6 +1344,12 @@ input[type="date"] {
   }
   .p8-card {
     padding: 18px 14px;
+  }
+  .premium-image-stack-section {
+    padding: 10px 0 64px;
+  }
+  .premium-image-stack {
+    gap: 14px;
   }
   .fab-circle {
     width: 60px;
