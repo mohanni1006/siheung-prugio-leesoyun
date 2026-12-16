@@ -456,4 +456,62 @@ document.addEventListener("DOMContentLoaded", () => {
   confirmCloseBtn.addEventListener("click", () => {
     confirmModal.classList.remove("open");
   });
+
+  // 7. 접속 시 안내 팝업창 (images/popup.png 자동 노출 및 오늘 하루 보지 않기)
+  const entryPopup = document.getElementById("entryPopup");
+  const entryPopupImg = document.getElementById("entryPopupImg");
+  const entryPopupLink = document.getElementById("entryPopupLink");
+  const popupHideTodayBtn = document.getElementById("popupHideTodayBtn");
+  const popupCloseBtn = document.getElementById("popupCloseBtn");
+
+  if (entryPopup) {
+    const POPUP_STORAGE_KEY = "prugio_popup_hide_date";
+    const todayStr = `${yyyy}-${mm}-${dd}`;
+    const hiddenDate = localStorage.getItem(POPUP_STORAGE_KEY);
+
+    const closeEntryPopup = () => {
+      entryPopup.classList.remove("open");
+      entryPopup.setAttribute("aria-hidden", "true");
+    };
+
+    if (entryPopupImg) {
+      const fallbacks = ["images/popup.PNG", "images/popup.jpg", "images/popup.JPG"];
+      let fallbackIdx = 0;
+      entryPopupImg.addEventListener("error", () => {
+        if (fallbackIdx < fallbacks.length) {
+          entryPopupImg.src = fallbacks[fallbackIdx++];
+        } else {
+          closeEntryPopup();
+        }
+      });
+    }
+
+    if (hiddenDate !== todayStr) {
+      entryPopup.classList.add("open");
+      entryPopup.setAttribute("aria-hidden", "false");
+    }
+
+    if (entryPopupLink) {
+      entryPopupLink.addEventListener("click", () => {
+        closeEntryPopup();
+      });
+    }
+
+    if (popupHideTodayBtn) {
+      popupHideTodayBtn.addEventListener("click", () => {
+        localStorage.setItem(POPUP_STORAGE_KEY, todayStr);
+        closeEntryPopup();
+      });
+    }
+
+    if (popupCloseBtn) {
+      popupCloseBtn.addEventListener("click", closeEntryPopup);
+    }
+
+    entryPopup.addEventListener("click", (e) => {
+      if (e.target === entryPopup) {
+        closeEntryPopup();
+      }
+    });
+  }
 });
