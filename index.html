@@ -81,7 +81,7 @@
       <div class="metric-divider"></div>
       <div class="metric-item">
         <span class="metric-label">LANDMARK SCALE</span>
-        <strong class="metric-value">총 584세대</strong>
+        <strong class="metric-value">총 984세대 (오피스텔 584실)</strong>
       </div>
       <div class="metric-divider"></div>
       <div class="metric-item">
@@ -121,7 +121,7 @@
           </div>
         </article>
 
-        <!-- 02. 송도~시화MTV~안산 교통망 (스마트허브 트램 내용 삭제) -->
+        <!-- 02. 송도~시화MTV~안산 교통망 -->
         <article class="location-block">
           <div class="location-block-head">
             <div class="lb-title-wrap">
@@ -530,6 +530,23 @@
       <h3>이소윤 팀장 우선 상담이 접수되었습니다</h3>
       <p id="confirmSummary"></p>
       <button type="button" class="btn-gold" id="confirmCloseBtn">확인</button>
+    </div>
+  </div>
+
+  <!-- 접속 안내 팝업창 (images/popup.png) -->
+  <div class="entry-popup-overlay" id="entryPopup" aria-hidden="true">
+    <div class="entry-popup-box" role="dialog" aria-modal="true" aria-label="안내 팝업">
+      <a href="#reservation" class="entry-popup-link" id="entryPopupLink">
+        <img
+          id="entryPopupImg"
+          src="images/popup.png"
+          alt="시화MTV 푸르지오 디오션 안내 팝업"
+        />
+      </a>
+      <div class="entry-popup-footer">
+        <button type="button" class="popup-btn-today" id="popupHideTodayBtn">오늘 하루 보지 않기</button>
+        <button type="button" class="popup-btn-close" id="popupCloseBtn">닫기 ✕</button>
+      </div>
     </div>
   </div>
 
