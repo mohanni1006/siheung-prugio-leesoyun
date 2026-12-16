@@ -1,26 +1,7 @@
 // Cloudflare Worker 엔드포인트 (이소윤 팀장 전담 접수 서버)
 const WORKER_ENDPOINT = "https://siheung-prugio-leesoyun.mohanni1006.workers.dev/";
 
-// 입지 · 교통망 · 배후수요 지도 데이터 (원본 파일명 일치)
-const LOCATION_MAP_DATA = {
-  location: {
-    img: "images/입지도.jpg",
-    alt: "시화MTV 푸르지오 디오션 거북섬 핵심 입지환경도",
-    caption: "세계 최대 인공서핑장 웨이브파크 맨 앞자리 · 아쿠아펫랜드 · 해양생태과학관 · 보니타가 스트리트몰 인접"
-  },
-  traffic: {
-    img: "images/교통망.jpg",
-    alt: "시화MTV 푸르지오 디오션 광역 교통망",
-    caption: "수도권제2순환고속도로(인천~안산 구간 추진) 송도 직결 · 평택시흥·영동고속도로 · 오이도역(4호선·수인선) 연계"
-  },
-  demand: {
-    img: "images/배후 수요.jpg",
-    alt: "시화MTV 푸르지오 디오션 배후수요 분석도",
-    caption: "산단 종사자 약 40만 명 · 인근 주거 배후수요 약 56만 세대(156만 명) · 대부도·오이도·거북섬 연 1,000만 관광객"
-  }
-};
-
-// 시화MTV 푸르지오 디오션 오피스텔 15개 타입(576실) 제원 데이터 (119P 제외, 원본 평면도 파일명 일치)
+// 시화MTV 푸르지오 디오션 오피스텔 15개 타입(576실) 제원 데이터 (간결 키워드 구성)
 const UNIT_TYPE_DATA = {
   "53": [
     {
@@ -33,7 +14,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "130.8119㎡",
       realArea: "약 22.64평",
       locationLine: "101~104동 1·6호 코너 라인",
-      mdItems: "침실 1, 욕실 1, 거실·주방, 거실 좌측 프라이빗 테라스, 층고 4.5m 상층부 분리형 다락 2개소 적용으로 1~2인 가구 및 세컨드하우스에 최적화된 실속형 복층 구조입니다."
+      keyPoints: ["침실 1 · 욕실 1 · 거실·주방", "거실 좌측 테라스", "층고 4.5m 분리형 다락 2개소", "1~2인 가구 · 세컨드하우스 추천"]
     },
     {
       floor: "53TB",
@@ -45,7 +26,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "131.2659㎡",
       realArea: "약 22.63평",
       locationLine: "101~104동 1·6호 코너 라인",
-      mdItems: "침실 1, 욕실 1, 거실·주방, 주방·거실 우측 테라스, 상층부 2개 구역으로 나뉜 넓은 다락 공간을 갖추어 주거와 홈오피스 기능을 효율적으로 분리할 수 있습니다."
+      keyPoints: ["침실 1 · 욕실 1 · 거실·주방", "주방·거실 우측 테라스", "상층부 2개 구역 다락", "주거·홈오피스 공간 분리"]
     },
     {
       floor: "53TC",
@@ -57,7 +38,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "130.5635㎡",
       realArea: "약 22.48평",
       locationLine: "101~104동 1·6호 코너 라인",
-      mdItems: "거실 정면부에 테라스를 배치해 탁 트인 개방감과 채광을 극대화했으며, 4.5m 층간높이의 듀플렉스 다락 2개소로 여유로운 공간 활용이 가능합니다."
+      keyPoints: ["침실 1 · 욕실 1 · 거실·주방", "거실 정면부 테라스", "층고 4.5m 복층 다락 2개소", "채광·개방감 극대화"]
     }
   ],
   "64": [
@@ -71,7 +52,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "154.8186㎡",
       realArea: "약 30.47평",
       locationLine: "101~104동 3·4호 전면 라인",
-      mdItems: "침실 2개와 넓은 거실, 주방, 전면 테라스에 상층부 분리형 다락 2개소까지 더해 실사용 면적 약 30.47평의 아파트급 3~4인 가족 주거 공간을 구현했습니다."
+      keyPoints: ["침실 2 · 욕실 1 · 광폭 거실", "거실 전면 프라이빗 테라스", "상층부 분리형 다락 2개소", "실사용 약 30.47평 아파트급 구조"]
     },
     {
       floor: "64TA2",
@@ -83,7 +64,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "154.7894㎡",
       realArea: "약 30.58평",
       locationLine: "101~104동 2·5호 전면 라인",
-      mdItems: "2룸 구조와 거실 전면부 테라스, 상층부 2개 구역 다락 설계가 조화를 이루며, 직사각형 반듯한 공간 배치로 가구 배치가 수월한 인기 타입입니다."
+      keyPoints: ["침실 2 · 욕실 1 · 거실·주방", "거실 전면 테라스", "상층부 2개 구역 다락", "반듯한 직사각형 공간 배치"]
     }
   ],
   "65std": [
@@ -97,7 +78,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.7054㎡",
       realArea: "약 31.26평",
       locationLine: "101~104동 3·4호 전면 라인",
-      mdItems: "전용 65.60㎡의 넉넉한 2룸 평면에 침실2와 연결되는 프라이빗 측면 테라스, 상층부 대형 다락 2개소(실사용 약 31.26평)를 갖춘 주력 주거형 타입입니다."
+      keyPoints: ["전용 65.60㎡ 넉넉한 2룸", "침실2 연결 측면 테라스", "상층부 대형 다락 2개소", "실사용 약 31.26평 주력 평면"]
     },
     {
       floor: "65TB2",
@@ -109,7 +90,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.5178㎡",
       realArea: "약 31.25평",
       locationLine: "101~104동 2·5호 전면 라인",
-      mdItems: "침실 2개와 광폭 거실, 침실2 측면 테라스 및 복층 다락 2개소로 구성되어 실거주 만족도와 임대 선호도가 모두 높은 균형 잡힌 평면입니다."
+      keyPoints: ["침실 2 · 광폭 거실·주방", "침실2 측면 테라스", "복층 다락 2개소 설계", "실거주·임대 선호도 우수"]
     },
     {
       floor: "65TC1",
@@ -121,7 +102,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.2589㎡",
       realArea: "약 30.66평",
       locationLine: "101~104동 3·4호 전면 라인",
-      mdItems: "침실1 측면부 테라스를 적용하여 안방의 개방감과 휴식 기능을 높였으며, 상층부 분리형 다락 2개소로 3룸 이상의 공간 활용도를 자랑합니다."
+      keyPoints: ["침실 2 · 욕실 1 · 거실·주방", "안방(침실1) 측면 테라스", "상층부 분리형 다락 2개소", "3룸 이상 공간 활용도"]
     },
     {
       floor: "65TC2",
@@ -133,7 +114,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.2266㎡",
       realArea: "약 30.69평",
       locationLine: "101~104동 2·5호 전면 라인",
-      mdItems: "2룸+거실+주방 구조에 침실1 측면 테라스와 층고 4.5m 복층 다락 2개소(실사용 약 30.69평)가 결합된 쾌적한 주거형 오피스텔입니다."
+      keyPoints: ["침실 2 · 욕실 1 · 거실·주방", "침실1 측면 프라이빗 테라스", "층고 4.5m 다락 2개소", "실사용 약 30.69평 쾌적 설계"]
     }
   ],
   "special": [
@@ -147,7 +128,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.2266㎡",
       realArea: "약 38.36평",
       locationLine: "102~104동 3·4호 희소 라인",
-      mdItems: "세대 좌측 전체를 길게 감싸는 대형 광폭 테라스가 적용되어 실사용 면적이 약 38.36평에 달하는 단 5실 한정 희소 특화 타입입니다."
+      keyPoints: ["좌측 전체 대형 광폭 테라스", "실사용 약 38.36평 압도적 면적", "상층부 다락 2개소", "단 5실 한정 희소 특화 타입"]
     },
     {
       floor: "65GTC",
@@ -159,7 +140,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "157.2588㎡",
       realArea: "약 38.38평",
       locationLine: "102~104동 3·4호 희소 라인",
-      mdItems: "거실·침실1·침실2와 나란히 이어지는 초대형 광폭 테라스와 복층 다락 2개소로 리조트 펜트하우스급 야외 라이프를 누리는 5실 한정 상품입니다."
+      keyPoints: ["거실·침실 연계 초대형 테라스", "실사용 약 38.38평 리조트형", "복층 다락 2개소", "단 5실 한정 프리미엄"]
     },
     {
       floor: "65RG",
@@ -171,7 +152,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "158.2104㎡",
       realArea: "약 36.66평",
       locationLine: "102~104동 2~5호 저층부 특화",
-      mdItems: "좌측 외부계단형 발코니와 2룸+거실, 상층부 다락 2개소(실사용 약 36.66평)를 결합해 단 10실만 공급되는 개성 있는 특화 평면입니다."
+      keyPoints: ["좌측 외부계단형 발코니", "실사용 약 36.66평 특화 평면", "상층부 다락 2개소", "단 10실 한정 공급"]
     },
     {
       floor: "66GTA",
@@ -183,7 +164,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "159.6966㎡",
       realArea: "약 39.65평",
       locationLine: "102~104동 2~5호 희소 라인",
-      mdItems: "65~66㎡군 중 가장 넓은 전용면적(66.50㎡)과 좌측 초대형 광폭 테라스를 결합해 실사용 면적이 약 39.65평에 이르는 프리미엄 10실 한정 타입입니다."
+      keyPoints: ["좌측 초대형 광폭 테라스", "실사용 약 39.65평 최대 체감면적", "상층부 다락 2개소", "단 10실 한정 하이엔드"]
     },
     {
       floor: "67TB1",
@@ -195,7 +176,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "163.0327㎡",
       realArea: "약 32.24평",
       locationLine: "101·104동 3·4호 3실 한정",
-      mdItems: "일반형 중 최대 전용면적(67.67㎡)을 자랑하며, 넓은 거실과 2룸, 침실2 측면 테라스, 다락 2개소가 적용된 단 3실 한정 희소 타입입니다."
+      keyPoints: ["일반형 최대 전용 67.67㎡", "침실2 측면 프라이빗 테라스", "상층부 다락 2개소", "단 3실 한정 희소 라인"]
     },
     {
       floor: "67TB2",
@@ -207,7 +188,7 @@ const UNIT_TYPE_DATA = {
       contractArea: "162.7186㎡",
       realArea: "약 32.23평",
       locationLine: "101·104동 2·5호 3실 한정",
-      mdItems: "전용 67.62㎡의 여유로운 실내 면적과 침실2 측면 테라스, 상층부 분리형 다락 2개소를 갖춘 단 3실 한정 프리미엄 상품입니다."
+      keyPoints: ["전용 67.62㎡ 여유로운 실내", "침실2 측면 테라스", "상층부 분리형 다락 2개소", "단 3실 한정 프리미엄"]
     }
   ]
 };
@@ -223,23 +204,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 2. 입지 · 교통망 · 배후수요 지도 스위처
-  const mapTabBtns = document.querySelectorAll(".map-tab-btn");
-  const locationMapImg = document.getElementById("locationMapImg");
-  const locationMapCaption = document.getElementById("locationMapCaption");
+  // 2. 라이트박스 모달 (입지도·갤러리·평면도 공용 확대)
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxClose = document.getElementById("lightboxClose");
 
-  mapTabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      mapTabBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const key = btn.dataset.map;
-      const data = LOCATION_MAP_DATA[key];
-      if (data && locationMapImg && locationMapCaption) {
-        locationMapImg.src = data.img;
-        locationMapImg.alt = data.alt;
-        locationMapCaption.textContent = data.caption;
+  function openLightbox(src, title) {
+    lightboxImg.src = src;
+    lightboxTitle.textContent = title;
+    lightboxModal.classList.add("open");
+    lightboxModal.setAttribute("aria-hidden", "false");
+  }
+
+  document.querySelectorAll(".zoomable-map").forEach((el) => {
+    el.addEventListener("click", () => {
+      const img = el.querySelector("img");
+      if (img) {
+        openLightbox(img.src, el.dataset.title || img.alt);
       }
     });
+  });
+
+  lightboxClose.addEventListener("click", () => {
+    lightboxModal.classList.remove("open");
+    lightboxModal.setAttribute("aria-hidden", "true");
+  });
+
+  lightboxModal.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) {
+      lightboxModal.classList.remove("open");
+    }
   });
 
   // 3. 15개 타입 평면 스위처
@@ -272,6 +267,10 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((z) => `<span class="zone-chip">${z}</span>`)
       .join("");
 
+    const keyTagsHtml = activeUnit.keyPoints
+      .map((k) => `<span>✓ ${k}</span>`)
+      .join("");
+
     floorDetailCardEl.innerHTML = `
       <div class="floor-plan-box" id="openPlanLightbox">
         <span class="zoom-badge">클릭하여 평면도 확대</span>
@@ -280,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="floor-info-box">
         <h3>${activeUnit.title}</h3>
         <div class="floor-zone-badges">${zoneChipsHtml}</div>
-        <p class="floor-desc">배치 위치: <strong>${activeUnit.locationLine}</strong></p>
+        <p class="floor-desc">배치 라인: <strong>${activeUnit.locationLine}</strong></p>
         <div class="spec-grid">
           <div class="spec-cell">
             <span>주거전용면적</span>
@@ -299,10 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <strong>${activeUnit.contractArea}</strong>
           </div>
         </div>
-        <div class="floor-md-list">
-          <strong>공간 구성 및 특화 포인트</strong>
-          <p>${activeUnit.mdItems}</p>
-        </div>
+        <div class="floor-key-tags">${keyTagsHtml}</div>
       </div>
     `;
 
@@ -326,31 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderFloorSection();
 
-  // 4. 라이트박스 모달
-  const lightboxModal = document.getElementById("lightboxModal");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxTitle = document.getElementById("lightboxTitle");
-  const lightboxClose = document.getElementById("lightboxClose");
-
-  function openLightbox(src, title) {
-    lightboxImg.src = src;
-    lightboxTitle.textContent = title;
-    lightboxModal.classList.add("open");
-    lightboxModal.setAttribute("aria-hidden", "false");
-  }
-
-  lightboxClose.addEventListener("click", () => {
-    lightboxModal.classList.remove("open");
-    lightboxModal.setAttribute("aria-hidden", "true");
-  });
-
-  lightboxModal.addEventListener("click", (e) => {
-    if (e.target === lightboxModal) {
-      lightboxModal.classList.remove("open");
-    }
-  });
-
-  // 5. 방문 날짜 최소값(오늘) 제한 및 연락처 자동 하이픈
+  // 4. 방문 날짜 최소값(오늘) 제한 및 연락처 자동 하이픈
   const visitDateInput = document.getElementById("visitDate");
   const today = new Date();
   const yyyy = today.getFullYear();
@@ -370,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. 개인정보 약관 토글
+  // 5. 개인정보 약관 토글
   const privacyToggleBtn = document.getElementById("privacyToggleBtn");
   const privacyDetail = document.getElementById("privacyDetail");
   privacyToggleBtn.addEventListener("click", () => {
@@ -378,7 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
     privacyToggleBtn.textContent = privacyDetail.classList.contains("open") ? "닫기" : "내용보기";
   });
 
-  // 7. 상담예약 폼 제출 및 Cloudflare Worker ({ discordPayload, smsPayload }) 전송
+  // 6. 상담예약 폼 제출 및 Cloudflare Worker ({ discordPayload, smsPayload }) 전송
   const reservationForm = document.getElementById("reservationForm");
   const submitBtn = document.getElementById("submitBtn");
   const confirmModal = document.getElementById("confirmModal");
