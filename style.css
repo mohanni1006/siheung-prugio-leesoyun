@@ -1102,7 +1102,7 @@ input[type="date"] {
 .confirm-modal {
   position: fixed;
   inset: 0;
-  z-index: 1100;
+  z-index: 1300;
   background: rgba(2, 10, 11, 0.92);
   display: none;
   align-items: center;
@@ -1175,6 +1175,93 @@ input[type="date"] {
   color: var(--text-sub);
   margin-bottom: 26px;
   line-height: 1.7;
+}
+
+/* ================= ENTRY POPUP ================= */
+.entry-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(2, 10, 11, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.entry-popup-overlay.open {
+  display: flex;
+}
+
+.entry-popup-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  animation: popupFadeIn 0.25s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.entry-popup-link {
+  display: block;
+  background: #041314;
+}
+
+.entry-popup-link img {
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.entry-popup-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #041314;
+  border-top: 1px solid var(--prugio-border);
+}
+
+.entry-popup-footer button {
+  height: 48px;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.popup-btn-today {
+  color: var(--text-sub);
+  border-right: 1px solid var(--prugio-border) !important;
+}
+
+.popup-btn-today:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.popup-btn-close {
+  color: var(--gold-light);
+}
+
+.popup-btn-close:hover {
+  background: var(--prugio-green);
 }
 
 /* ================= RESPONSIVE ================= */
