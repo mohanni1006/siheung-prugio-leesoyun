@@ -43,15 +43,15 @@
         <span class="logo-badge">시화MTV</span>
       </a>
       <nav class="header-nav">
-        <a href="#location">입지·배후수요</a>
-        <a href="#concept">특화설계·조망</a>
+        <a href="#location">입지·교통·배후수요</a>
+        <a href="#concept">조망·특화설계</a>
         <a href="#floors">15개 타입 평면안내</a>
         <a href="#md-zones">8대 프리미엄</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Hero Section (항공조감도 전체 비율 노출) -->
+  <!-- 1. Hero Section (항공조감도 중심) -->
   <section class="hero-section" id="top">
     <div class="hero-bg">
       <img src="images/항공조감도.jpg" alt="시화MTV 푸르지오 디오션 항공 조감도" />
@@ -91,122 +91,186 @@
     </div>
   </section>
 
-  <!-- 2. 입지 & 광역교통·배후수요 섹션 -->
+  <!-- 2. 입지 · 교통망 · 배후수요 세로 나열 섹션 -->
   <section class="section location-section" id="location">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">PRIME WATERFRONT LOCATION</span>
-        <h2 class="section-title">수도권 최대 해양레저도시 거북섬과<br />156만 배후수요를 품은 골든 입지</h2>
+        <h2 class="section-title">거북섬 골든 입지 · 광역 교통망 · 배후수요</h2>
       </div>
 
-      <!-- 입지도 / 교통망 / 배후수요 스위처 -->
-      <div class="map-tabs" id="mapTabs">
-        <button type="button" class="map-tab-btn active" data-map="location">거북섬 핵심 입지환경</button>
-        <button type="button" class="map-tab-btn" data-map="traffic">송도~시화MTV~안산 교통망</button>
-        <button type="button" class="map-tab-btn" data-map="demand">매머드급 배후수요 분석</button>
-      </div>
+      <div class="location-stack">
+        <!-- 01. 거북섬 핵심 입지환경 -->
+        <article class="location-block">
+          <div class="location-block-head">
+            <div class="lb-title-wrap">
+              <span class="hl-num">01 · OCEAN LEISURE</span>
+              <h3>거북섬 핵심 입지환경</h3>
+            </div>
+            <div class="lb-chips">
+              <span>웨이브파크 바로 앞</span>
+              <span>보니타가 스트리트몰</span>
+              <span>아쿠아펫랜드·해양생태과학관</span>
+              <span>시화나래 초·중 도보권</span>
+            </div>
+          </div>
+          <div class="map-viewer zoomable-map" data-title="01. 거북섬 핵심 입지환경도">
+            <span class="zoom-badge">클릭 시 이미지 확대</span>
+            <img src="images/입지도.jpg" alt="시화MTV 푸르지오 디오션 거북섬 핵심 입지환경도" />
+            <p class="map-caption">세계 최대 인공서핑장 웨이브파크 맨 앞자리와 6대 해양레저·상업·학군 인프라 집결</p>
+          </div>
+        </article>
 
-      <div class="map-viewer">
-        <img id="locationMapImg" src="images/입지도.jpg" alt="시화MTV 푸르지오 디오션 핵심 입지환경도" />
-        <p class="map-caption" id="locationMapCaption">세계 최대 인공서핑장 웨이브파크 맨 앞자리 · 아쿠아펫랜드 · 해양생태과학관 · 보니타가 스트리트몰 인접</p>
-      </div>
+        <!-- 02. 송도~시화MTV~안산 교통망 (스마트허브 트램 내용 삭제) -->
+        <article class="location-block">
+          <div class="location-block-head">
+            <div class="lb-title-wrap">
+              <span class="hl-num">02 · EXPRESS TRAFFIC</span>
+              <h3>송도~시화MTV~안산 교통망</h3>
+            </div>
+            <div class="lb-chips">
+              <span>수도권제2순환고속도로(추진)</span>
+              <span>송도~시화MTV~안산 직결</span>
+              <span>평택시흥·영동고속도로</span>
+              <span>4호선·수인선 오이도역</span>
+            </div>
+          </div>
+          <div class="map-viewer zoomable-map" data-title="02. 송도~시화MTV~안산 광역 교통망">
+            <span class="zoom-badge">클릭 시 이미지 확대</span>
+            <img src="images/교통망.jpg" alt="시화MTV 푸르지오 디오션 광역 교통망" />
+            <p class="map-caption">수도권제2순환고속도로(인천~안산 구간 추진) 송도 직결 및 5개 광역 고속도로·오이도역 연계</p>
+          </div>
+        </article>
 
-      <div class="location-highlights">
-        <div class="highlight-card">
-          <span class="hl-num">01 · OCEAN LEISURE</span>
-          <h3>거북섬 6대 해양레저·관광 인프라</h3>
-          <p>아시아 최초·세계 최대 인공서핑장 웨이브파크 바로 앞, 아쿠아펫랜드·해양생태과학관·아쿠아테마공원·스트리트몰(보니타가)·마리나 시설 집결</p>
-        </div>
-        <div class="highlight-card">
-          <span class="hl-num">02 · EXPRESS TRAFFIC</span>
-          <h3>송도~시화MTV~안산 쾌속 교통망</h3>
-          <p>수도권제2순환고속도로(인천~안산 구간 추진) 송도 직결 노선을 비롯해 평택시흥·영동고속도로, 오이도역(4호선·수인선), 스마트허브 트램 추진</p>
-        </div>
-        <div class="highlight-card">
-          <span class="hl-num">03 · CAPTIVE DEMAND</span>
-          <h3>산단 40만 · 배후 156만 · 관광객 1천만</h3>
-          <p>시화·반월·남동산단 및 시화MTV 종사자 약 40만 명, 인근 56만 세대 주거 배후수요와 대부도·오이도·거북섬 연계 연 1,000만 관광 수요 확보</p>
-        </div>
+        <!-- 03. 매머드급 배후수요 분석 -->
+        <article class="location-block">
+          <div class="location-block-head">
+            <div class="lb-title-wrap">
+              <span class="hl-num">03 · CAPTIVE DEMAND</span>
+              <h3>매머드급 배후수요 분석</h3>
+            </div>
+            <div class="lb-chips">
+              <span>산단 종사자 약 40만 명</span>
+              <span>주거 배후 약 156만 명(56만 세대)</span>
+              <span>연간 관광객 약 1,000만 명</span>
+            </div>
+          </div>
+          <div class="map-viewer zoomable-map" data-title="03. 매머드급 배후수요 분석도">
+            <span class="zoom-badge">클릭 시 이미지 확대</span>
+            <img src="images/배후 수요.jpg" alt="시화MTV 푸르지오 디오션 매머드급 배후수요 분석도" />
+            <p class="map-caption">시화·반월·남동산단 40만 직장인 수요와 서해안 해양관광벨트 연 1,000만 유동인구 확보</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. 오션뷰·복층·테라스 특화설계 & 현장·조감도 갤러리 -->
+  <!-- 3. 조망 & 특화설계 갤러리 (이미지 우선 배치) -->
   <section class="section concept-section" id="concept">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">ARCHITECTURAL &amp; VIEW SIGNATURE</span>
-        <h2 class="section-title">전 호실 오션뷰·복층·테라스로 완성한<br />하이엔드 워터프론트 주거공간</h2>
+        <h2 class="section-title">전 호실 오션뷰 · 4.5m 복층 · 테라스 특화</h2>
       </div>
 
-      <!-- 오션뷰 배치 vs 복층·테라스 특화 비교 카드 -->
+      <!-- 대형 실사 뷰 & 조감도 4종 우선 노출 -->
+      <div class="gallery-grid">
+        <figure class="gallery-item zoomable-map" data-title="단지 바로 앞 세계 최대 인공서핑장 '웨이브파크'">
+          <span class="zoom-badge">확대 보기</span>
+          <img src="images/KakaoTalk_20261215_203347559_02.jpg" alt="시화MTV 웨이브파크 서핑 라군 실사 전경" />
+          <figcaption>
+            <strong>WAVE PARK FRONT</strong>
+            <span>단지 바로 앞 세계 최대 인공서핑장 '웨이브파크'</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item zoomable-map" data-title="서해와 시화호를 물들이는 파노라마 선셋 조망">
+          <span class="zoom-badge">확대 보기</span>
+          <img src="images/KakaoTalk_20261215_203347559_03.jpg" alt="시화호 및 서해안 오션 선셋 조망" />
+          <figcaption>
+            <strong>OCEAN SUNSET VIEW</strong>
+            <span>서해와 시화호를 물들이는 파노라마 선셋 조망</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item zoomable-map" data-title="최고 31층(147.4m) 8개 동 랜드마크 스카이라인">
+          <span class="zoom-badge">확대 보기</span>
+          <img src="images/광고.jpg" alt="시화MTV 푸르지오 디오션 광역 야경 조감도" />
+          <figcaption>
+            <strong>LANDMARK SKYLINE</strong>
+            <span>전면동(101~104동) 배치로 시야 간섭 없는 영구 조망</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item zoomable-map" data-title="거북섬 해양레저복합단지와 시화호 수변 반조감도">
+          <span class="zoom-badge">확대 보기</span>
+          <img src="images/반조감도.jpg" alt="거북섬 해양레저단지 및 시화MTV 반조감도" />
+          <figcaption>
+            <strong>WATERFRONT LIFE</strong>
+            <span>거북섬 해양레저복합단지와 시화호 수변 산책로 직결</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 핵심 특화 수치 요약 2카드 -->
       <div class="hybrid-grid">
         <div class="hybrid-card street-card">
-          <div class="hybrid-badge">OCEAN FRONT · 전면 오션뷰 &amp; 웨이브파크뷰 배치</div>
-          <h3>시야 간섭 없는 영구 오션·서프파크 조망</h3>
-          <p class="hybrid-desc">주거형 오피스텔 4개 동(101~104동)을 해안 전면부에, 공동주택(201~204동)을 후면부에 배치하여 전 호실에서 탁 트인 바다와 웨이브파크를 조망합니다.</p>
-          <ul class="hybrid-points">
-            <li>101·102동 최고 31층(147.4m), 103·104동 26층 랜드마크 스카이라인</li>
-            <li>서해의 붉은 낙조(선셋)와 에메랄드빛 웨이브파크 파노라마 뷰</li>
-            <li>피트니스·GX룸·사우나·아트리움 등 하이엔드 커뮤니티 조성</li>
-          </ul>
+          <div class="hybrid-badge">OCEAN FRONT · 전면동 영구 오션·서프파크뷰</div>
+          <div class="visual-stat-row">
+            <div class="v-stat">
+              <strong>최고 31층</strong>
+              <span>147.4m 스카이라인</span>
+            </div>
+            <div class="v-stat">
+              <strong>101~104동</strong>
+              <span>해안 전면부 우선 배치</span>
+            </div>
+            <div class="v-stat">
+              <strong>하이엔드 시설</strong>
+              <span>피트니스·사우나·아트리움</span>
+            </div>
+          </div>
         </div>
 
         <div class="hybrid-card park-card">
           <div class="hybrid-badge">DUPLEX &amp; TERRACE · 전 호실 복층·테라스 설계</div>
-          <h3>층고 4.5m 듀플렉스 다락 + 프라이빗 테라스</h3>
-          <p class="hybrid-desc">4.5m의 높은 층간높이를 활용한 2개소 분리형 다락과 전 호실 테라스 설계로, 개방감과 실사용 면적을 극대화한 휴양형 주거 공간입니다.</p>
-          <ul class="hybrid-points">
-            <li>상층부 2개 구역 다락 설계로 침실·서재·취미 공간 완벽 분리</li>
-            <li>일반 테라스부터 최대 실사용 약 39.6평 광폭 테라스(GT) 라인업</li>
-            <li>오피스텔 전용 주차 630대 확보(호실당 1대 이상 넉넉한 주차공간)</li>
-          </ul>
+          <div class="visual-stat-row">
+            <div class="v-stat">
+              <strong>층고 4.5m</strong>
+              <span>상층부 분리형 다락 2개소</span>
+            </div>
+            <div class="v-stat">
+              <strong>전 호실 테라스</strong>
+              <span>최대 실사용 약 39.6평(GT)</span>
+            </div>
+            <div class="v-stat">
+              <strong>주차 630대</strong>
+              <span>호실당 1대 이상 넉넉한 주차</span>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <!-- 실사 뷰 & 광역 조감도 갤러리 (원본 파일명 반영) -->
-      <div class="gallery-grid">
-        <figure class="gallery-item">
-          <img src="images/KakaoTalk_20261215_203347559_02.jpg" alt="시화MTV 웨이브파크 서핑 라군 실사 전경" />
-          <figcaption>단지 바로 앞 아시아 최초·세계 최대 규모 인공서핑장 '웨이브파크'</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="images/KakaoTalk_20261215_203347559_03.jpg" alt="시화호 및 서해안 오션 선셋 조망" />
-          <figcaption>서해와 시화호를 붉게 물들이는 파노라마 오션 선셋 조망</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="images/광고.jpg" alt="시화MTV 푸르지오 디오션 광역 야경 조감도" />
-          <figcaption>웨이브파크와 서해 오션뷰를 한눈에 품은 8개 동 대단지 스카이라인</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="images/반조감도.jpg" alt="거북섬 해양레저단지 및 시화MTV 반조감도" />
-          <figcaption>거북섬 해양레저복합단지와 시화호 수변 산책로가 어우러진 워터프론트 입지</figcaption>
-        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 4. 15개 타입 단위세대 평면 & 면적 안내 (119P 제외) -->
+  <!-- 4. 15개 타입 단위세대 평면 & 면적 안내 -->
   <section class="section floors-section" id="floors">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">UNIT FLOOR PLAN &amp; SPEC</span>
-        <h2 class="section-title">라이프스타일과 투자 목적에 맞춘<br />총 15개 타입(576실) 듀플렉스 평면</h2>
+        <h2 class="section-title">총 15개 타입(576실) 듀플렉스 평면안내</h2>
       </div>
 
       <!-- 평형군 스위처 -->
       <div class="block-switcher">
         <button type="button" class="block-btn active" data-block="53">
           <span class="block-name">53㎡ 타입 (총 184실)</span>
-          <span class="block-info">53TA · 53TB · 53TC · 1룸+거실+테라스+다락(2개소)</span>
+          <span class="block-info">53TA · 53TB · 53TC · 1룸+테라스+다락(2)</span>
         </button>
         <button type="button" class="block-btn" data-block="64">
           <span class="block-name">64㎡ 타입 (총 118실)</span>
-          <span class="block-info">64TA1 · 64TA2 · 2룸+거실+전면 테라스+다락(2개소)</span>
+          <span class="block-info">64TA1 · 64TA2 · 2룸+전면테라스+다락(2)</span>
         </button>
         <button type="button" class="block-btn" data-block="65std">
           <span class="block-name">65㎡ 스탠다드 (총 238실)</span>
-          <span class="block-info">65TB1 · 65TB2 · 65TC1 · 65TC2 · 2룸+측면 테라스+다락(2개소)</span>
+          <span class="block-info">65TB1 · 65TB2 · 65TC1 · 65TC2 · 2룸+측면테라스</span>
         </button>
         <button type="button" class="block-btn" data-block="special">
           <span class="block-name">65~67㎡ 광폭테라스·특화 (총 36실)</span>
@@ -217,84 +281,97 @@
       <!-- 타입 선택 알약 버튼 -->
       <div class="floor-pills" id="floorPills"></div>
 
-      <!-- 타입별 상세 뷰어 (좌측 평면도 / 우측 면적 제원 및 특징) -->
+      <!-- 타입별 상세 뷰어 (좌측 대형 평면도 / 우측 핵심 제원) -->
       <div class="floor-detail-card" id="floorDetailCard"></div>
     </div>
   </section>
 
-  <!-- 5. 8대 프리미엄 & 오션뷰 투자가치 -->
+  <!-- 5. 8대 프리미엄 & 오션뷰 투자가치 (시각화 중심) -->
   <section class="section md-section" id="md-zones">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">8 SIGNATURE PREMIUMS</span>
-        <h2 class="section-title">소유 자체가 자부심이 되는<br />시화MTV 푸르지오 디오션 8대 가치</h2>
+        <h2 class="section-title">시화MTV 푸르지오 디오션 8대 프리미엄</h2>
       </div>
 
-      <div class="md-cards-grid">
-        <div class="md-card">
-          <div class="md-card-top">
-            <span class="md-zone-en">PREMIUM 01 · 02</span>
-            <span class="md-floor-tag">조망 &amp; 공간 특화</span>
-          </div>
-          <h3>전 호실 오션뷰 &amp; 4.5m 듀플렉스</h3>
-          <p class="md-summary">전면동 배치로 구현한 영구 오션·웨이브파크뷰와 4.5m 층간높이의 복층 특화 설계</p>
-          <div class="md-tags">
-            <span>전 호실 웨이브파크·서해 조망</span><span>층고 4.5m 듀플렉스 구조</span>
-            <span>상층부 2개 구역 다락 설계</span><span>실사용 면적 극대화</span>
-          </div>
+      <!-- 8대 프리미엄 시각 카드 그리드 -->
+      <div class="premium-8-grid">
+        <div class="p8-card">
+          <span class="p8-num">01</span>
+          <h3>전 호실 오션·서프뷰</h3>
+          <p>전면동 배치 영구 조망</p>
         </div>
-
-        <div class="md-card">
-          <div class="md-card-top">
-            <span class="md-zone-en">PREMIUM 03 · 04</span>
-            <span class="md-floor-tag">테라스 &amp; 해양레저</span>
-          </div>
-          <h3>전 호실 테라스 &amp; 수도권 최대 레저도시</h3>
-          <p class="md-summary">자연과 맞닿은 프라이빗 테라스와 365일 활력이 넘치는 거북섬 해양레저 복합인프라</p>
-          <div class="md-tags">
-            <span>전 호실 프라이빗 테라스</span><span>광폭 테라스 희소 타입(GT)</span>
-            <span>세계 최대 웨이브파크</span><span>아쿠아테마공원·다이빙풀</span>
-          </div>
+        <div class="p8-card">
+          <span class="p8-num">02</span>
+          <h3>층고 4.5m 듀플렉스</h3>
+          <p>분리형 다락 2개소 설계</p>
         </div>
-
-        <div class="md-card">
-          <div class="md-card-top">
-            <span class="md-zone-en">PREMIUM 05 · 06</span>
-            <span class="md-floor-tag">미래비전 &amp; 교육환경</span>
-          </div>
-          <h3>서해안 개발 최중심 &amp; 도보 안심 학군</h3>
-          <p class="md-summary">약 302만 평 첨단복합단지 시화MTV의 비전과 도보 통학 가능한 초·중교 및 유치원</p>
-          <div class="md-tags">
-            <span>시화MTV 3조 6천억 개발</span><span>거북섬 약 1만여 세대 주거타운</span>
-            <span>시화나래 초·중학교 도보권</span><span>원스톱 스트리트몰 생활인프라</span>
-          </div>
+        <div class="p8-card">
+          <span class="p8-num">03</span>
+          <h3>전 호실 테라스 특화</h3>
+          <p>광폭 테라스(GT) 희소가치</p>
         </div>
-
-        <div class="md-card">
-          <div class="md-card-top">
-            <span class="md-zone-en">PREMIUM 07 · 08</span>
-            <span class="md-floor-tag">배후수요 &amp; 브랜드</span>
-          </div>
-          <h3>매머드급 배후수요 &amp; 1군 푸르지오 브랜드</h3>
-          <p class="md-summary">시화스마트허브 약 2만 개 업체·28만여 종사자 및 1군 건설사 대우건설의 브랜드 프리미엄</p>
-          <div class="md-tags">
-            <span>산단 종사자 약 40만 명</span><span>주거 배후 약 56만 세대(156만 명)</span>
-            <span>연간 관광객 약 1,000만 명</span><span>1군 건설사 대우건설 시공</span>
-          </div>
+        <div class="p8-card">
+          <span class="p8-num">04</span>
+          <h3>거북섬 해양레저도시</h3>
+          <p>웨이브파크·아쿠아테마공원</p>
         </div>
+        <div class="p8-card">
+          <span class="p8-num">05</span>
+          <h3>서해안 개발 최중심</h3>
+          <p>시화MTV 3조 6천억 비전</p>
+        </div>
+        <div class="p8-card">
+          <span class="p8-num">06</span>
+          <h3>도보 안심 원스톱 학군</h3>
+          <p>시화나래 초·중학교 인접</p>
+        </div>
+        <div class="p8-card">
+          <span class="p8-num">07</span>
+          <h3>매머드급 배후수요</h3>
+          <p>배후 156만 · 관광객 1천만</p>
+        </div>
+        <div class="p8-card">
+          <span class="p8-num">08</span>
+          <h3>1군 대우건설 푸르지오</h3>
+          <p>압도적 브랜드 프리미엄</p>
+        </div>
+      </div>
 
-        <div class="md-card md-card-wide">
-          <div class="md-card-top">
-            <span class="md-zone-en">OCEAN VIEW VALUE PROOF</span>
-            <span class="md-floor-tag">전국 주요 해안도시 조망권 시세 비교 (교육자료 기준)</span>
+      <!-- 전국 주요 해안도시 조망권 시세 우위 시각화 차트 -->
+      <div class="value-chart-card">
+        <div class="vc-head">
+          <span class="md-zone-en">OCEAN VIEW VALUE PROOF</span>
+          <h3>전국 주요 해안도시 비조망권 대비 오션뷰 시세 우위</h3>
+        </div>
+        <div class="vc-bars">
+          <div class="vc-bar-item">
+            <div class="vc-label">
+              <span>인천 송도 워터프론트</span>
+              <strong>평당 약 +500만 원 우위</strong>
+            </div>
+            <div class="vc-track"><div class="vc-fill" style="width: 28%;"></div></div>
           </div>
-          <h3>데이터가 증명하는 오션뷰 조망 프리미엄의 절대 가치</h3>
-          <p class="md-summary">송도·속초·해운대·여수 등 국내 대표 워터프론트 단지는 동일 생활권 내 비조망권 단지 대비 평당 500만 원에서 최대 3,000만 원 이상의 시세 우위를 기록하고 있습니다.</p>
-          <div class="md-tags">
-            <span>인천 송도: 오션뷰 평당 약 500만 원 우위</span>
-            <span>강원 속초: 오션뷰·호수뷰 평당 약 1,000만 원 우위</span>
-            <span>부산 해운대: 광안대교 오션뷰 평당 약 3,000만 원 이상 우위</span>
-            <span>전남 여수 웅천: 오션뷰 평당 약 600만 원 이상 우위</span>
+          <div class="vc-bar-item">
+            <div class="vc-label">
+              <span>전남 여수 웅천 오션뷰</span>
+              <strong>평당 약 +600만 원 이상 우위</strong>
+            </div>
+            <div class="vc-track"><div class="vc-fill" style="width: 35%;"></div></div>
+          </div>
+          <div class="vc-bar-item">
+            <div class="vc-label">
+              <span>강원 속초 오션·호수뷰</span>
+              <strong>평당 약 +1,000만 원 우위</strong>
+            </div>
+            <div class="vc-track"><div class="vc-fill" style="width: 52%;"></div></div>
+          </div>
+          <div class="vc-bar-item">
+            <div class="vc-label">
+              <span>부산 해운대·광안대교뷰</span>
+              <strong>평당 약 +3,000만 원 이상 우위</strong>
+            </div>
+            <div class="vc-track"><div class="vc-fill vc-fill-gold" style="width: 100%;"></div></div>
           </div>
         </div>
       </div>
@@ -309,8 +386,8 @@
           <span class="section-tag">PRUGIO VIP CONSULTATION</span>
           <h2 class="section-title">시화MTV 푸르지오 디오션<br />이소윤 팀장 1:1 우선 상담</h2>
           <p class="res-desc">
-            로열층·오션뷰 잔여호실 확인부터 타입별 분양가,<br />
-            세제·금융 혜택 및 홍보관 방문 예약까지 신속히 안내해 드립니다.
+            로열층·오션뷰 잔여호실 및 분양가 안내,<br />
+            홍보관(모델하우스) 사전 방문 예약을 도와드립니다.
           </p>
 
           <div class="res-contact-cards">
@@ -439,10 +516,10 @@
     </a>
   </div>
 
-  <!-- 평면도 확대 모달 -->
+  <!-- 이미지·평면도 확대 모달 -->
   <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
-    <img id="lightboxImg" src="" alt="단위세대 평면도 확대" />
+    <img id="lightboxImg" src="" alt="이미지 확대 보기" />
     <p id="lightboxTitle"></p>
   </div>
 
@@ -456,22 +533,6 @@
     </div>
   </div>
 
-  <!-- 접속 안내 팝업창 -->
-  <div class="entry-popup-overlay" id="entryPopup" aria-hidden="true">
-    <div class="entry-popup-box" role="dialog" aria-modal="true" aria-label="안내 팝업">
-      <a href="#reservation" class="entry-popup-link" id="entryPopupLink">
-        <img
-          src="images/popup.png"
-          alt="시화MTV 푸르지오 디오션 안내 팝업"
-          onerror="document.getElementById('entryPopup').classList.remove('open')"
-        />
-      </a>
-      <div class="entry-popup-footer">
-        <button type="button" class="popup-btn-today" id="popupHideTodayBtn">오늘 하루 보지 않기</button>
-        <button type="button" class="popup-btn-close" id="popupCloseBtn">닫기 ✕</button>
-      </div>
-    </div>
-  </div>
   <script src="script.js"></script>
 </body>
 </html>
