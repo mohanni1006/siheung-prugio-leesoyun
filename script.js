@@ -403,8 +403,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const smsText = `[시화MTV 푸르지오 디오션]\n신규 상담접수(이소윤 팀장)\n성함: ${name}\n연락처: ${phone}\n방문: ${date}${time ? ` ${time}` : ""}${memo ? `\n문의: ${memo}` : ""}`;
 
     const smsPayload = {
-      to: "010-2010-8563",
-      receiver: "010-2010-8563",
+      to: "01020108563",
+      receiver: "01020108563",
       text: smsText,
       message: smsText,
       content: smsText,
